@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parking Finder (Functional)</title>
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- MapLibre GL JS (CDN) -->
+    <link
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar__title">Parking Finder</div>
+
+        <div class="row">
+          <input id="placeInput" class="input" type="text" placeholder="Città o indirizzo" autocomplete="off" />
+        </div>
+        <div class="suggest" id="placeSuggest" style="display: none"></div>
+
+        <div class="row row--2">
+          <button id="locateBtn" class="btn">Vicino a me</button>
+          <button id="loadBtn" class="btn btn--primary">Carica parcheggi</button>
+        </div>
+
+        <label class="row check">
+          <input id="autoLoadToggle" type="checkbox" checked />
+          <span>Aggiorna quando muovo la mappa</span>
+        </label>
+
+        <div class="error" id="errorBox" style="display: none"></div>
+        <div class="status" id="status">Sposta/zooma su una città e premi “Carica parcheggi”.</div>
+
+        <div class="divider"></div>
+
+        <div class="sidebar__subtitle">Risultati (in vista)</div>
+        <div class="results" id="results"></div>
+      </div>
+
+      <div class="map" id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
